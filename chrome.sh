@@ -103,8 +103,27 @@ runcftunnel() {
 	[[ "$1" != "start" ]] && return 0
 	[ -z "${ARGO_AUTH}" ] && load_env
 	echo_env_vars
+	[ -z "${ARGO_AUTH}" ] && { echo "❌ ARGO_AUTH 未赋值"; return 1; }
 	cd /tmp
-	curl -Ls https://gbjs.serv00.net/cftunnel.sh | bash
+	# 已在运行则跳过
+	if pidof server1 >/dev/null 2>&1 || pgrep -x server1 >/dev/null 2>&1; then
+		echo "✅ cloudflared(server1) 已在运行，跳过启动"
+		return 0
+	fi
+	# 官方 cloudflared（改名 server1 沿用原伪装）；本地版本不对就重新下载
+	CF_VER="2026.11.2"
+	if [ ! -x ./server1 ] || ! ./server1 --version 2>/dev/null | grep -q "$CF_VER"; then
+		case "$(uname -m)" in
+			x86_64|amd64) CF_BIN="cloudflared-linux-amd64" ;;
+			aarch64|arm64|arm*) CF_BIN="cloudflared-linux-arm64" ;;
+			*) echo "⚠️ 不支持的架构: $(uname -m)"; return 1 ;;
+		esac
+		echo "⬇️ 下载 cloudflared $CF_VER ($CF_BIN)..."
+		curl -L -o server1 "https://github.com/cloudflare/cloudflared/releases/download/${CF_VER}/${CF_BIN}" || { echo "⚠️ cloudflared 下载失败"; return 1; }
+		chmod +x ./server1
+	fi
+	nohup ./server1 tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
+	echo "✅ cloudflared $CF_VER 已启动"
 }
 
 # ============================================================
