@@ -137,6 +137,16 @@ runcftunnel() {
 # 主流程
 # ============================================================
 run_remote() {
+	# 未设置 ARGO_AUTH 时不部署 Chrome：不下载 rootfs/Chromium，也不启动
+	if [ "$1" = "start" ]; then
+		[ -z "${ARGO_AUTH}" ] && load_env
+		case "${ARGO_AUTH}" in
+			''|"''")
+				echo "⏭️ ARGO_AUTH 未设置，跳过 Chrome 部署"
+				return 0
+				;;
+		esac
+	fi
 	if [ -z "${PROOT_DIR}" ]; then
 		source /home/container/.bashrc 2>/dev/null || true
 	fi
