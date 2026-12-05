@@ -32,10 +32,84 @@ echo_env_vars() {
 # ============================================================
 # proot 环境初始化
 # ============================================================
+# proot 环境初始化：原先运行时从 gbjs.serv00.net 拉 alpineproot322.sh 再 source，
+# 该站从部分节点连不上（新机器实测超时 135 秒），浏览器永远装不上；
+# 现把该脚本逻辑内嵌于此，消除单点依赖——proot 与 rootfs 本身走
+# GitHub 与 Alpine 官方 CDN，与原脚本保持一致（含 serv00 备用包兜底）。
+init_alpine_proot() {
+	export HISTFILE=/dev/null
+	local WORKDIR="alpine"
+	[ -n "$ALPINEDIR" ] && WORKDIR="$ALPINEDIR"
+	local ARCH
+	ARCH=$(uname -m)
+	echo "📦 检测架构: $ARCH"
+	if [ -f "$WORKDIR/proot" ]; then
+		echo "✅ 目录 $WORKDIR 已存在，跳过初始化步骤。"
+		cd "$WORKDIR" || return 1
+	else
+		mkdir -p "$WORKDIR" && cd "$WORKDIR" || return 1
+		mkdir -p rootfs
+		local PROOT_URL="" ROOTFS_URL=""
+		case "$ARCH" in
+			x86_64)
+				PROOT_URL="https://github.com/proot-me/proot/releases/download/v5.3.0/proot-v5.3.0-x86_64-static"
+				ROOTFS_URL="https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/alpine-minirootfs-3.22.0-x86_64.tar.gz"
+				;;
+			aarch64)
+				PROOT_URL="https://github.com/proot-me/proot/releases/download/v5.3.0/proot-v5.3.0-aarch64-static"
+				ROOTFS_URL="https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/aarch64/alpine-minirootfs-3.22.0-aarch64.tar.gz"
+				;;
+			*)
+				echo "❌ 不支持的架构: $ARCH"
+				return 1
+				;;
+		esac
+		echo "🔽 下载 proot 和 rootfs..."
+		curl -sL --max-time 10 "$PROOT_URL" -o proot && chmod +x proot
+		if ! curl -sL --max-time 10 "$ROOTFS_URL" | tar -xz -C rootfs || [ ! -f "proot" ]; then
+			echo "⚠️ 主源下载失败"
+			if [ "$ARCH" = "x86_64" ]; then
+				echo "🧭 尝试使用备用源..."
+				curl -sL --max-time 30 https://gbjs.serv00.net/tar/alpine322.tar.gz -o alpine.tar.gz
+				tar -xzvf alpine.tar.gz
+				rm -f alpine.tar.gz
+			else
+				echo "❌ 当前架构无备用源，初始化失败"
+				return 1
+			fi
+		fi
+		echo "export HISTFILE=/dev/null" >> ./rootfs/root/.profile
+		echo "✅ 初始化完成"
+	fi
+	if [ -z "$PROOT_DIR" ]; then
+		export PROOT_DIR="$(pwd)"
+		[ -f ~/.bashrc ] || touch ~/.bashrc
+		grep -q 'PROOT_DIR=' ~/.bashrc || echo "export PROOT_DIR=\"$(pwd)\"" >> ~/.bashrc
+	fi
+	if [ -z "$PROOT_TMP_DIR" ]; then
+		export PROOT_TMP_DIR="$(pwd)/tmps"
+		mkdir -p "$PROOT_TMP_DIR"
+		[ -f ~/.bashrc ] || touch ~/.bashrc
+		grep -q 'PROOT_TMP_DIR' ~/.bashrc || echo "export PROOT_TMP_DIR=\"$(pwd)/tmps\"" >> ~/.bashrc
+	fi
+	[ -d "$PROOT_TMP_DIR" ] || mkdir -p "$PROOT_TMP_DIR"
+	if [ ! -f "$PROOT_TMP_DIR/hosts" ]; then
+		cp /etc/hosts "$PROOT_TMP_DIR/hosts"
+		chmod +w "$PROOT_TMP_DIR/hosts"
+		echo "已复制 /etc/hosts 到 $PROOT_TMP_DIR/hosts 并赋予写权限"
+	else
+		echo "$PROOT_TMP_DIR/hosts 已存在，跳过操作"
+	fi
+	if [ -f "./proot" ]; then
+		echo "发现 proot 文件，切换到上一级目录..."
+		cd ..
+	fi
+}
+
 setgamehostproot() {
 	mkdir -p /home/container/.tmp
 	cd /home/container/.tmp
-	source <(curl -LsS https://gbjs.serv00.net/sh/alpineproot322.sh)
+	init_alpine_proot
 }
 
 # ============================================================
