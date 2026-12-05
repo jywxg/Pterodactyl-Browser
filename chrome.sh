@@ -22,10 +22,10 @@ load_env() {
 }
 
 echo_env_vars() {
-	export ARGO_AUTH="${ARGO_AUTH:-''}"
+	export CM_ARGO_AUTH="${CM_ARGO_AUTH:-''}"
 	export CM_PASS="${CM_PASS:-Ww112211}"
 	export CM_PORT="${CM_PORT:-9020}"
-	[ -n "$ARGO_AUTH" ] && echo "  ARGO_AUTH=$ARGO_AUTH"
+	[ -n "$CM_ARGO_AUTH" ] && echo "  CM_ARGO_AUTH=$CM_ARGO_AUTH"
 	[ -n "$CM_PORT" ]   && echo "  CM_PORT=$CM_PORT"
 }
 
@@ -101,9 +101,9 @@ run_gost_proxy() {
 # ============================================================
 runcftunnel() {
 	[[ "$1" != "start" ]] && return 0
-	[ -z "${ARGO_AUTH}" ] && load_env
+	[ -z "${CM_ARGO_AUTH}" ] && load_env
 	echo_env_vars
-	[ -z "${ARGO_AUTH}" ] && { echo "❌ ARGO_AUTH 未赋值"; return 1; }
+	[ -z "${CM_ARGO_AUTH}" ] && { echo "❌ CM_ARGO_AUTH 未赋值"; return 1; }
 	cd /tmp
 	# 已在运行则跳过
 	if pidof server1 >/dev/null 2>&1 || pgrep -x server1 >/dev/null 2>&1; then
@@ -129,7 +129,7 @@ runcftunnel() {
 		fi
 		chmod +x ./server1
 	fi
-	nohup ./server1 tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
+	nohup ./server1 tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "${CM_ARGO_AUTH}" >/dev/null 2>&1 &
 	echo "✅ cloudflared $CF_VER 已启动"
 }
 
@@ -137,12 +137,12 @@ runcftunnel() {
 # 主流程
 # ============================================================
 run_remote() {
-	# 未设置 ARGO_AUTH 时不部署 Chrome：不下载 rootfs/Chromium，也不启动
+	# 未设置 CM_ARGO_AUTH 时不部署 Chrome：不下载 rootfs/Chromium，也不启动
 	if [ "$1" = "start" ]; then
-		[ -z "${ARGO_AUTH}" ] && load_env
-		case "${ARGO_AUTH}" in
+		[ -z "${CM_ARGO_AUTH}" ] && load_env
+		case "${CM_ARGO_AUTH}" in
 			''|"''")
-				echo "⏭️ ARGO_AUTH 未设置，跳过 Chrome 部署"
+				echo "⏭️ CM_ARGO_AUTH 未设置，跳过 Chrome 部署"
 				return 0
 				;;
 		esac
