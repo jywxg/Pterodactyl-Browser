@@ -1,1 +1,384 @@
-IyEvYmluL2Jhc2gKIyDpg6jnvbIgQ2hyb21l77yIVGlnZXJWTkMgKyBHb3N0IFNPQ0tTNSDku6PnkIbkuK3ovazvvIkKCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiMg546v5aKD5Y+Y6YeP5Yqg6L29CiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CmxvYWRfZW52KCkgewoJc2hvcHQgLXMgZG90Z2xvYgoJZm9yIGYgaW4gLi8uZW52IC4vKi5lbnYgLi8qLyouZW52IC4vKi8qLyouZW52OyBkbwoJCVsgLWYgIiRmIiBdICYmIEVOVl9GSUxFPSIkZiIgJiYgYnJlYWsKCWRvbmUKCXNob3B0IC11IGRvdGdsb2IKCWlmIFsgLW4gIiRFTlZfRklMRSIgXTsgdGhlbgoJCWVjaG8gIkxvYWRpbmcgZW52aXJvbm1lbnQgdmFyaWFibGVzIGZyb206ICRFTlZfRklMRSIKCQl3aGlsZSBJRlM9Jz0nIHJlYWQgLXIga2V5IHZhbHVlIHx8IFsgLW4gIiRrZXkiIF07IGRvCgkJCWNhc2UgIiRrZXkiIGluICcnfFwjKikgY29udGludWUgOzsgZXNhYwoJCQlleHBvcnQgIiRrZXk9JHZhbHVlIgoJCWRvbmUgPCAiJEVOVl9GSUxFIgoJZWxzZQoJCWVjaG8gIk5vIC5lbnYgZmlsZSBmb3VuZCIKCWZpCn0KCmVjaG9fZW52X3ZhcnMoKSB7CglleHBvcnQgQVJHT19BVVRIPSIke0FSR09fQVVUSDotJyd9IgoJZXhwb3J0IENNX1BBU1M9IiR7Q01fUEFTUzotV3cxMTIyMTF9IgoJZXhwb3J0IENNX1BPUlQ9IiR7Q01fUE9SVDotOTAyMH0iCglbIC1uICIkQVJHT19BVVRIIiBdICYmIGVjaG8gIiAgQVJHT19BVVRIPSRBUkdPX0FVVEgiCglbIC1uICIkQ01fUE9SVCIgXSAgICYmIGVjaG8gIiAgQ01fUE9SVD0kQ01fUE9SVCIKfQoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyBwcm9vdCDnjq/looPliJ3lp4vljJYKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0Kc2V0Z2FtZWhvc3Rwcm9vdCgpIHsKCW1rZGlyIC1wIC9ob21lL2NvbnRhaW5lci8udG1wCgljZCAvaG9tZS9jb250YWluZXIvLnRtcAoJc291cmNlIDwoY3VybCAtTHNTIGh0dHBzOi8vZ2Jqcy5zZXJ2MDAubmV0L3NoL2FscGluZXByb290MzIyLnNoKQp9CgojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIEdvc3QgU09DS1M1IOS7o+eQhuS4rei9rAojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpydW5fZ29zdF9wcm94eSgpIHsKCWxvY2FsIGFjdGlvbj0iJDEiCgoJaWYgWyAiJGFjdGlvbiIgPSAic3RvcCIgXTsgdGhlbgoJCWlmIFsgLWYgL3RtcC9nb3N0LnBpZCBdOyB0aGVuCgkJCWtpbGwgIiQoY2F0IC90bXAvZ29zdC5waWQpIiAyPi9kZXYvbnVsbCAmJiBlY2hvICLinIUgR29zdCDku6PnkIblt7LlgZzmraIiCgkJCXJtIC1mIC90bXAvZ29zdC5waWQKCQlmaQoJCXJldHVybiAwCglmaQoKCWlmIFsgLXogIiRQUk9YWV9JUCIgXSB8fCBbIC16ICIkUFJPWFlfUE9SVCIgXSB8fCBcCgkgICBbIC16ICIkUFJPWFlfVVNFUiIgXSB8fCBbIC16ICIkUFJPWFlfUEFTUyIgXTsgdGhlbgoJCWVjaG8gIj0+IOacquaPkOS+m+WujOaVtOS7o+eQhuWPmOmHj++8jOi3s+i/h+S7o+eQhuS4rei9rOOAgiIKCQlyZXR1cm4gMAoJZmkKCgllY2hvICI9PiDmo4DmtYvliLDku6PnkIbphY3nva7vvIzmraPlnKjlh4blpIcgR29zdCBTT0NLUzUg5Lit6L2sLi4uIgoKCWxvY2FsIEdPU1RfQklOPS90bXAvZ29zdAoJbG9jYWwgR09TVF9QT1JUPSIke1BST1hZX0xPQ0FMX1BPUlQ6LTEwODB9IgoKCWlmIFsgISAteCAiJEdPU1RfQklOIiBdOyB0aGVuCgkJZWNobyAiICAg5q2j5Zyo5LiL6L29IEdvc3Qg5LqM6L+b5Yi2Li4uIgoJCWxvY2FsIEFSQ0ggR09TVF9VUkwKCQlBUkNIPSQodW5hbWUgLW0pCgkJY2FzZSAiJEFSQ0giIGluCgkJCXg4Nl82NCkgIEdPU1RfVVJMPSJodHRwczovL2dpdGh1Yi5jb20vZ2ludWVyemgvZ29zdC9yZWxlYXNlcy9kb3dubG9hZC92Mi4xMS41L2dvc3QtbGludXgtYW1kNjQtMi4xMS41Lmd6IiA7OwoJCQlhYXJjaDY0KSBHT1NUX1VSTD0iaHR0cHM6Ly9naXRodWIuY29tL2dpbnVlcnpoL2dvc3QvcmVsZWFzZXMvZG93bmxvYWQvdjIuMTEuNS9nb3N0LWxpbnV4LWFybXY4LTIuMTEuNS5neiIgOzsKCQkJKikKCQkJCWVjaG8gIiAgIOKaoO+4jyAg5LiN5pSv5oyB55qE5p625p6EICRBUkNI77yM6Lez6L+H44CCIgoJCQkJcmV0dXJuIDEKCQkJCTs7CgkJZXNhYwoJCWN1cmwgLUxzICIkR09TVF9VUkwiIHwgZ3VuemlwID4gIiRHT1NUX0JJTiIKCQljaG1vZCAreCAiJEdPU1RfQklOIgoJZmkKCglbIC1mIC90bXAvZ29zdC5waWQgXSAmJiBraWxsICIkKGNhdCAvdG1wL2dvc3QucGlkKSIgMj4vZGV2L251bGwgJiYgcm0gLWYgL3RtcC9nb3N0LnBpZAoKCW5vaHVwICIkR09TVF9CSU4iIFwKCQktTCAic29ja3M1Oi8vOiR7R09TVF9QT1JUfSIgXAoJCS1GICJzb2NrczU6Ly8ke1BST1hZX1VTRVJ9OiR7UFJPWFlfUEFTU31AJHtQUk9YWV9JUH06JHtQUk9YWV9QT1JUfSIgXAoJCT4gL3RtcC9nb3N0LmxvZyAyPiYxICYKCWVjaG8gJCEgPiAvdG1wL2dvc3QucGlkCgoJc2xlZXAgMQoJaWYga2lsbCAtMCAiJChjYXQgL3RtcC9nb3N0LnBpZCkiIDI+L2Rldi9udWxsOyB0aGVuCgkJZWNobyAtZSAiXDAzM1szMm3inIUgR29zdCBTT0NLUzUg5Lit6L2s5bey5bCx57uq77yB55uR5ZCs56uv5Y+j77yaJHtHT1NUX1BPUlR9XDAzM1swbSIKCQllY2hvICIgICDljY/orq46IFNPQ0tTNSAgICDlnLDlnYA6IDEyNy4wLjAuMSAgICDnq6/lj6M6ICR7R09TVF9QT1JUfSAgICDlr4bnoIE6ICjnlZnnqbopIgoJZWxzZQoJCWVjaG8gIuKaoO+4jyAgR29zdCDlkK/liqjlpLHotKXvvIzor7fmn6XnnIsgL3RtcC9nb3N0LmxvZyIKCWZpCn0KCiMgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiMgQ2xvdWRmbGFyZSBUdW5uZWwKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcnVuY2Z0dW5uZWwoKSB7CglbWyAiJDEiICE9ICJzdGFydCIgXV0gJiYgcmV0dXJuIDAKCVsgLXogIiR7QVJHT19BVVRIfSIgXSAmJiBsb2FkX2VudgoJZWNob19lbnZfdmFycwoJWyAteiAiJHtBUkdPX0FVVEh9IiBdICYmIHsgZWNobyAi4p2MIEFSR09fQVVUSCDmnKrotYvlgLwiOyByZXR1cm4gMTsgfQoJY2QgL3RtcAoJIyDlt7LlnKjov5DooYzliJnot7Pov4cKCWlmIHBpZG9mIHNlcnZlcjEgPi9kZXYvbnVsbCAyPiYxIHx8IHBncmVwIC14IHNlcnZlcjEgPi9kZXYvbnVsbCAyPiYxOyB0aGVuCgkJZWNobyAi4pyFIGNsb3VkZmxhcmVkKHNlcnZlcjEpIOW3suWcqOi/kOihjO+8jOi3s+i/h+WQr+WKqCIKCQlyZXR1cm4gMAoJZmkKCSMg5a6Y5pa5IGNsb3VkZmxhcmVk77yI5pS55ZCNIHNlcnZlcjEg5rK/55So5Y6f5Lyq6KOF77yJ77yb5q+P5qyh5ZCv5Yqo5p+l5pyA5paw54mI77yM5LiN5piv5pyA5paw5bCx6YeN5paw5LiL6L29CgkjIOafpeS4jeWIsOacgOaWsOeJiO+8iEFQSSDpmZDmtYEv572R57uc6Zeu6aKY77yJ5pe25Zue6YCA5Yiw5YaZ5q2755qE5Y+v55So54mI5pys77yM5LiN6Zi75pat5ZCv5YqoCglDRl9WRVI9JChjdXJsIC1zIC0tbWF4LXRpbWUgMTUgImh0dHBzOi8vYXBpLmdpdGh1Yi5jb20vcmVwb3MvY2xvdWRmbGFyZS9jbG91ZGZsYXJlZC9yZWxlYXNlcy9sYXRlc3QiIHwgZ3JlcCAtbyAnInRhZ19uYW1lIjogKiJbXiJdKiInIHwgaGVhZCAtMSB8IGdyZXAgLW8gJ1swLTldWzAtOS5dKicpCglbIC16ICIkQ0ZfVkVSIiBdICYmIENGX1ZFUj0iMjAyNi4xMS4yIgoJaWYgWyAhIC14IC4vc2VydmVyMSBdIHx8ICEgLi9zZXJ2ZXIxIC0tdmVyc2lvbiAyPi9kZXYvbnVsbCB8IGdyZXAgLXEgIiRDRl9WRVIiOyB0aGVuCgkJY2FzZSAiJCh1bmFtZSAtbSkiIGluCgkJCXg4Nl82NHxhbWQ2NCkgQ0ZfQklOPSJjbG91ZGZsYXJlZC1saW51eC1hbWQ2NCIgOzsKCQkJYWFyY2g2NHxhcm02NHxhcm0qKSBDRl9CSU49ImNsb3VkZmxhcmVkLWxpbnV4LWFybTY0IiA7OwoJCQkqKSBlY2hvICLimqDvuI8g5LiN5pSv5oyB55qE5p625p6EOiAkKHVuYW1lIC1tKSI7IHJldHVybiAxIDs7CgkJZXNhYwoJCWVjaG8gIuKsh++4jyDkuIvovb0gY2xvdWRmbGFyZWQgJENGX1ZFUiAoJENGX0JJTikuLi4iCgkJaWYgY3VybCAtTCAtbyBzZXJ2ZXIxLnRtcCAiaHR0cHM6Ly9naXRodWIuY29tL2Nsb3VkZmxhcmUvY2xvdWRmbGFyZWQvcmVsZWFzZXMvZG93bmxvYWQvJHtDRl9WRVJ9LyR7Q0ZfQklOfSI7IHRoZW4KCQkJbXYgc2VydmVyMS50bXAgLi9zZXJ2ZXIxCgkJZWxzZQoJCQlybSAtZiBzZXJ2ZXIxLnRtcAoJCQlbIC14IC4vc2VydmVyMSBdICYmIGVjaG8gIuKaoO+4jyDmlrDniYjkuIvovb3lpLHotKXvvIznu6fnu63nlKjmnKzlnLDml6fniYgiIHx8IHsgZWNobyAi4pqg77iPIGNsb3VkZmxhcmVkIOS4i+i9veWksei0peS4lOacrOWcsOaXoOWPr+eUqOaWh+S7tiI7IHJldHVybiAxOyB9CgkJZmkKCQljaG1vZCAreCAuL3NlcnZlcjEKCWZpCglub2h1cCAuL3NlcnZlcjEgdHVubmVsIC0tZWRnZS1pcC12ZXJzaW9uIGF1dG8gLS1uby1hdXRvdXBkYXRlIC0tcHJvdG9jb2wgaHR0cDIgcnVuIC0tdG9rZW4gIiR7QVJHT19BVVRIfSIgPi9kZXYvbnVsbCAyPiYxICYKCWVjaG8gIuKchSBjbG91ZGZsYXJlZCDlt7LlkK/liqjvvJokKC4vc2VydmVyMSAtLXZlcnNpb24gMj4vZGV2L251bGwgfCBoZWFkIC0xKSIKfQoKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIyDkuLvmtYHnqIsKIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcnVuX3JlbW90ZSgpIHsKCWlmIFsgLXogIiR7UFJPT1RfRElSfSIgXTsgdGhlbgoJCXNvdXJjZSAvaG9tZS9jb250YWluZXIvLmJhc2hyYyAyPi9kZXYvbnVsbCB8fCB0cnVlCglmaQoJaWYgWyAteiAiJHtQUk9PVF9ESVJ9IiBdIHx8IFsgISAtZCAiJHtQUk9PVF9ESVJ9IiBdOyB0aGVuCgkJc2V0Z2FtZWhvc3Rwcm9vdAoJZmkKCglpZiBbICIkMSIgPSAic3RhcnQiIF07IHRoZW4KCQlydW5fZ29zdF9wcm94eSBzdGFydAoJZWxzZQoJCXJ1bl9nb3N0X3Byb3h5IHN0b3AKCWZpCgoJcnVuY2Z0dW5uZWwgIiQxIgoJY2QgIiR7UFJPT1RfRElSfSIKCgkjIOino+aekOWIhui+qOeOh++8iOeUqCBjdXQg5YW85a65IGJ1c3lib3ggc2jvvIzpgb/lhY0gQmFkIHN1YnN0aXR1dGlvbu+8iQoJX1ZOQ19SRVM9IiR7Vk5DX1JFU09MVVRJT046LTE5MjB4MTA4MH0iCglfVk5DX1c9JChlY2hvICIkX1ZOQ19SRVMiIHwgY3V0IC1kJ3gnIC1mMSkKCV9WTkNfSD0kKGVjaG8gIiRfVk5DX1JFUyIgfCBjdXQgLWQneCcgLWYyKQoJX1ZOQ19ERVBUSD0iJHtWTkNfREVQVEg6LTE2fSIKCV9DTV9QT1JUPSIke0NNX1BPUlQ6LTkwMjB9IgoJX0NNX1BBU1M9IiR7Q01fUEFTUzotfSIKCgkjIOWGmeWFpeWGheW1jOiEmuacrOWIsCBwcm9vdCAvcm9vdC8KCUlOTkVSX1NDUklQVF9QQVRIPSIke1BST09UX0RJUn0vcm9vdGZzL3Jvb3QvcnVuY2hyb21lX3J1bml0LnNoIgoKCWNhdCA+ICIkSU5ORVJfU0NSSVBUX1BBVEgiIDw8IElOTkVSRU9GCiMhL2Jpbi9zaApzZXQgLWV1CgpNT0RFPSJcJDEiCkNNX1BPUlQ9IiR7X0NNX1BPUlR9IgpDTV9QQVNTPSIke19DTV9QQVNTfSIKVk5DX1c9IiR7X1ZOQ19XfSIKVk5DX0g9IiR7X1ZOQ19IfSIKVk5DX0RFUFRIPSIke19WTkNfREVQVEh9IgpWTkNfUkVTT0xVVElPTj0iXCR7Vk5DX1d9eFwke1ZOQ19IfSIKCmdlbmVyYXRlX2NhZGR5X2NvbmZpZygpIHsKICBbIC16ICJcJENNX1BBU1MiIF0gJiYgZWNobyAiQ01fUEFTUyBub3Qgc2V0IiAmJiByZXR1cm4gMQogIEhBU0g9XCQoY2FkZHkgaGFzaC1wYXNzd29yZCAtLXBsYWludGV4dCAiXCRDTV9QQVNTIikKICBbIC16ICJcJEhBU0giIF0gJiYgZWNobyAiaGFzaCBmYWlsZWQiICYmIHJldHVybiAxCiAgcm0gLXJmIFwkMS9DYWRkeWZpbGUKICBjYXQgPiBcJDEvQ2FkZHlmaWxlIDw8IEVPRgo6XCRDTV9QT1JUIHsKICBAcHJvdGVjdGVkIHsKICAgIG5vdCBwYXRoIC93ZWJzb2NraWZ5KgogIH0KICBiYXNpY2F1dGggQHByb3RlY3RlZCB7CiAgICBjaHJvbWl1bSBcJEhBU0gKICB9CiAgcm9vdCAqIFwkMS9ub3ZuYwogIGZpbGVfc2VydmVyCiAgaGFuZGxlX3BhdGggL3dlYnNvY2tpZnkqIHsKICAgIHJldmVyc2VfcHJveHkgbG9jYWxob3N0OjU5MDIKICB9Cn0KRU9GCiAgZWNobyAi4pyFIENhZGR5ZmlsZSDlt7LnlJ/miJDvvIznq6/lj6MgXCRDTV9QT1JU77yM55So5oi35ZCNIGNocm9taXVtIgp9CgplbmFibGVfYXV0b2Nvbm5lY3QoKSB7CiAgbG9jYWwgZmlsZT0iXCR7MTotaW5kZXguaHRtbH0iCiAgaWYgY29tbWFuZCAtdiBwZXJsID4vZGV2L251bGwgMj4mMTsgdGhlbgogICAgcGVybCAtaSAtcGUgJ3MvLipkZWZhdWx0c1xbImF1dG9jb25uZWN0IlxdLiovL2c7IFwkXyA9ICJkZWZhdWx0c1tcImF1dG9jb25uZWN0XCJdID0gdHJ1ZTtcbiIgaWYgXCQuID09IDg1OycgIlwkZmlsZSIgMj4vZGV2L251bGwgfHwgdHJ1ZQogIGZpCn0KCnN0YXJ0X3NlcnZpY2VzKCkgewogIGVjaG8gIvCfmoAg5ZCv5YqoIENocm9taXVtICsgVGlnZXJWTkMgKyBPcGVuYm94Li4uIgoKICBpZiAhIGNvbW1hbmQgLXYgY2hyb21pdW0tYnJvd3NlciA+L2Rldi9udWxsIDI+JjE7IHRoZW4KICAgIGFwayB1cGRhdGUKICAgIGFwayBhZGQgLS1uby1jYWNoZSBjaHJvbWl1bSBnaXQgYmFzaCBjdXJsIHdnZXQgXAogICAgICBmb250LW5vdG8tZW1vamkgZm9udC1ub3RvLWNqayB0dGYtZGVqYXZ1IFwKICAgICAgbWVzYSBtZXNhLWdsIG1lc2EtZWdsIGxpYngxMSBsaWJ4ZXh0IGxpYnhyZW5kZXIgXAogICAgICB0aWdlcnZuYyBvcGVuYm94IHhkb3Rvb2wgeGRweWluZm8gcGNpdXRpbHMtZGV2IHN0IFwKICAgICAgd2Vic29ja2lmeQogICAgZmMtY2FjaGUgLWZ2CiAgZWxzZQogICAgZWNobyAi4pyFIOi9r+S7tuWMheW3suWtmOWcqO+8jOi3s+i/h+WuieijhSIKICBmaQoKICBbIC1kIH4vLmNvbmZpZy9vcGVuYm94IF0gfHwgbWtkaXIgLXAgfi8uY29uZmlnL29wZW5ib3gKICBjdXJsIC1MU3MgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvdGFyL2NtX21lbnUueG1sIC1vIH4vLmNvbmZpZy9vcGVuYm94L21lbnUueG1sIDI+L2Rldi9udWxsIHx8IHRydWUKCiAgIyDlkK/liqggVGlnZXJWTkPvvIjpmY3kvY7liIbovqjnjoflkozoibLmt7Hmj5DljYfmtYHnlYXluqbvvIkKICBleHBvcnQgU0VSVklDRUNNRD0iWHZuYyA6MSAtZ2VvbWV0cnkgXCR7Vk5DX1JFU09MVVRJT059IC1kZXB0aCBcJHtWTkNfREVQVEh9IC1TZWN1cml0eVR5cGVzIE5vbmUiCiAgKGN1cmwgLUxzU2sgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvc2gvcnVuaXQuc2gpIHwgc2ggLXMgc3RhcnQKCiAgZXhwb3J0IERJU1BMQVk9OjEKICBmb3IgaSBpbiBcJChzZXEgMSAxNSk7IGRvCiAgICBpZiB4ZHB5aW5mbyAtZGlzcGxheSA6MSA+IC9kZXYvbnVsbCAyPiYxOyB0aGVuCiAgICAgIGVjaG8gIuKchSBYdm5jIOW3suWwsee7qu+8jOWQr+WKqCBPcGVuYm94Li4uIgogICAgICBicmVhawogICAgZmkKICAgIGVjaG8gIuKPsyDnrYnlvoUgWHZuYyDliJ3lp4vljJYuLi4gKFwke2l9LzE1KSIKICAgIHNsZWVwIDEKICBkb25lCgogICMg5ZCv5YqoIE9wZW5ib3gKICBleHBvcnQgU0VSVklDRUNNRD0ib3BlbmJveCIKICAoY3VybCAtTHNTayBodHRwczovL2dianMuc2VydjAwLm5ldC9zaC9ydW5pdC5zaCkgfCBzaCAtcyBhZGQKICBzZWQgLWkgIjFhIGV4cG9ydCBESVNQTEFZPToxIiAvZXRjL3NlcnZpY2Uvb3BlbmJveC9ydW4KCiAgIyDlkK/liqggQ2hyb21pdW3vvIjml6AgR1BVIOWuueWZqOS8mOWMluWPguaVsO+8iQogIGV4cG9ydCBTRVJWSUNFQ01EPSJjaHJvbWl1bS1icm93c2VyIFwKICAgIC0tbm8tc2FuZGJveCBcCiAgICAtLXN0YXJ0LW1heGltaXplZCBcCiAgICAtLXdpbmRvdy1zaXplPVwke1ZOQ19XfSxcJHtWTkNfSH0gXAogICAgLS1kaXNhYmxlLWRldi1zaG0tdXNhZ2UgXAogICAgLS1kaXNhYmxlLWdwdSBcCiAgICAtLWRpc2FibGUtc29mdHdhcmUtcmFzdGVyaXplciBcCiAgICAtLWRpc2FibGUtYmFja2dyb3VuZC1uZXR3b3JraW5nIFwKICAgIC0tanMtZmxhZ3M9LS1tYXgtb2xkLXNwYWNlLXNpemU9MTAyNCIKICAoY3VybCAtTHNTayBodHRwczovL2dianMuc2VydjAwLm5ldC9zaC9ydW5pdC5zaCkgfCBzaCAtcyBhZGQKICBta2RpciAtcCAiXCRQV0QvLmNhY2hlIgogIHNlZCAtaSAiMWEgZXhwb3J0IFRNUERJUj1cJFBXRC8uY2FjaGUiIC9ldGMvc2VydmljZS9jaHJvbWl1bS1icm93c2VyL3J1bgogIHNlZCAtaSAiMWEgZXhwb3J0IERJU1BMQVk9OjEiIC9ldGMvc2VydmljZS9jaHJvbWl1bS1icm93c2VyL3J1bgoKICBiYXNlZGlyPVwkKHB3ZCkKCiAgIyDkuIvovb0gbm9WTkPvvIjlt7LlrZjlnKjliJnot7Pov4fvvIkKICBpZiBbICEgLWQgIi4vbm92bmMiIF07IHRoZW4KICAgIGVjaG8gIvCfk6Yg5LiL6L29IG5vVk5DLi4uIgogICAgaWYgdGltZW91dCAxMHMgZ2l0IGNsb25lIC0tZGVwdGg9MSBodHRwczovL2dpdGh1Yi5jb20vbm92bmMvbm9WTkMuZ2l0IC4vbm92bmMgMj4vZGV2L251bGw7IHRoZW4KICAgICAgZWNobyAi4pyFIG5vVk5DIOWFi+mahuaIkOWKnyIKICAgIGVsc2UKICAgICAgZWNobyAi4pqg77iPIEdpdEh1YiDotoXml7bvvIzkvb/nlKjlpIfnlKjmupAuLi4iCiAgICAgIHdnZXQgLU8gbm9WTkMudGFyLmd6IGh0dHBzOi8vZ2Jqcy5zZXJ2MDAubmV0L3Rhci9ub1ZOQy0xLjYuMC50YXIuZ3oKICAgICAgbWtkaXIgLXAgbm92bmMKICAgICAgdGFyIC14emYgbm9WTkMudGFyLmd6IC1DIC4vbm92bmMgLS1zdHJpcC1jb21wb25lbnRzPTEKICAgICAgcm0gbm9WTkMudGFyLmd6CiAgICBmaQogIGVsc2UKICAgIGVjaG8gIuKchSBub1ZOQyDlt7LlrZjlnKjvvIzot7Pov4fkuIvovb0iCiAgZmkKCiAgY2Qgbm92bmMgfHwgeyBlY2hvICLinYwg5peg5rOV6L+b5YWlIG5vdm5jIOebruW9lSI7IGV4aXQgMTsgfQogIGlmIFsgLWYgInZuYy5odG1sIiBdICYmIFsgISAtZiAiaW5kZXguaHRtbCIgXTsgdGhlbgogICAgbXYgdm5jLmh0bWwgaW5kZXguaHRtbAogICAgZW5hYmxlX2F1dG9jb25uZWN0IGluZGV4Lmh0bWwKICBmaQogIHd3d2Rpcj1cJChwd2QpCgogIGlmIFsgLXogIlwkQ01fUEFTUyIgXTsgdGhlbgogICAgZXhwb3J0IFNFUlZJQ0VDTUQ9IndlYnNvY2tpZnkgLS13ZWIgXCR7d3d3ZGlyfSBcJHtDTV9QT1JUfSBsb2NhbGhvc3Q6NTkwMSIKICAgIChjdXJsIC1Mc1NrIGh0dHBzOi8vZ2Jqcy5zZXJ2MDAubmV0L3NoL3J1bml0LnNoKSB8IHNoIC1zIGFkZAogICAgZWNobyAi4pyFIG5vVk5DIOW3suWwsee7qu+8jOiuv+mXrjogaHR0cDovLzAuMC4wLjA6XCR7Q01fUE9SVH0vaW5kZXguaHRtbCIKICBlbHNlCiAgICBleHBvcnQgU0VSVklDRUNNRD0id2Vic29ja2lmeSA1OTAyIGxvY2FsaG9zdDo1OTAxIgogICAgKGN1cmwgLUxzU2sgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvc2gvcnVuaXQuc2gpIHwgc2ggLXMgYWRkCiAgICBhcGsgYWRkIC0tbm8tY2FjaGUgY2FkZHkKICAgIGdlbmVyYXRlX2NhZGR5X2NvbmZpZyBcJGJhc2VkaXIKICAgIGV4cG9ydCBTRVJWSUNFQ01EPSJjYWRkeSBydW4gLS1jb25maWcgXCR7YmFzZWRpcn0vQ2FkZHlmaWxlIgogICAgKGN1cmwgLUxzU2sgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvc2gvcnVuaXQuc2gpIHwgc2ggLXMgYWRkCiAgICBlY2hvICLinIUgbm9WTkMg5bey5bCx57uq77yM6K6/6ZeuOiBodHRwOi8vMC4wLjAuMDpcJHtDTV9QT1JUfS9pbmRleC5odG1sIgogIGZpCn0KCnN0b3Bfc2VydmljZXMoKSB7CiAgZWNobyAi8J+bkSDlgZzmraLmiYDmnInmnI3liqEuLi4iCiAgKGN1cmwgLUxzU2sgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvc2gvcnVuaXQuc2gpIHwgc2ggLXMgc3RvcAogIHJtIC1yZiAvZXRjL3NlcnZpY2UKICBlY2hvICLinIUg5omA5pyJ6L+b56iL5bey5riF55CGIgp9CgpydW5pdF9zdGF0dXMoKSB7CiAgKGN1cmwgLUxzU2sgaHR0cHM6Ly9nYmpzLnNlcnYwMC5uZXQvc2gvcnVuaXQuc2gpIHwgc2ggLXMgbGlzdAp9CgpjYXNlICJcJE1PREUiIGluCiAgc3RhcnQpICAgc3RhcnRfc2VydmljZXMgOzsKICBzdG9wKSAgICBzdG9wX3NlcnZpY2VzIDs7CiAgcmVzdGFydCkgc3RvcF9zZXJ2aWNlczsgc2xlZXAgMTsgc3RhcnRfc2VydmljZXMgOzsKICBzdGF0dXMpICBydW5pdF9zdGF0dXMgOzsKICAqKSBlY2hvICLnlKjms5U6IFwkMCB7c3RhcnR8c3RvcHxyZXN0YXJ0fHN0YXR1c30iOyBleGl0IDEgOzsKZXNhYwpJTk5FUkVPRgoKCWNobW9kICt4ICIkSU5ORVJfU0NSSVBUX1BBVEgiCgoJWyAtZSAvdG1wL2NtX3BpcGUgXSAmJiBybSAtZiAvdG1wL2NtX3BpcGUKCW1rZmlmbyAvdG1wL2NtX3BpcGUKCgkjIOWQjuWPsOWQr+WKqCBwcm9vdO+8jOWujOaIkOWQjui+k+WHuiBfX0NIUk9NRV9ET05FX18g5L+h5Y+3CglQUk9PVF9TVEFSVEVEPTEgbm9odXAgLi9wcm9vdCAtUyAuL3Jvb3RmcyAtYiAvcHJvYyAtYiAvc3lzIC13ICIkUFJPT1RfRElSIiAtLWN3ZD0vcm9vdCBcCgkJLWIgL2V0Yy9yZXNvbHYuY29uZjovZXRjL3Jlc29sdi5jb25mIFwKCQktYiAiJFBST09UX1RNUF9ESVIvaG9zdHMiOi9ldGMvaG9zdHMgL2Jpbi9zaCAtYyAiCgkJZXhwb3J0IFBBVEg9L3NiaW46L2JpbjovdXNyL2JpbjovdXNyL3NiaW46L3Vzci9sb2NhbC9iaW46L3Vzci9sb2NhbC9zYmluCgkJZXhwb3J0IEhPTUU9Jy9jb25maWcnCgkJZXhwb3J0IFRNUERJUj0nXCRIT01FL3RtcCcKCQllY2hvICdleHBvcnQgSE9NRT1cIi9jb25maWdcIicgPiAvcm9vdC8uYmFzaHJjCgkJZWNobyAnZXhwb3J0IFRNUERJUj1cIi9jb25maWcvdG1wXCInID4+IC9yb290Ly5iYXNocmMKCQlbIC1kIFwkVE1QRElSIF0gfHwgbWtkaXIgLXAgXCRUTVBESVIKCQlbIC1kIFwkSE9NRSBdICAgfHwgbWtkaXIgLXAgXCRIT01FCgkJY29tbWFuZCAtdiBjdXJsID4vZGV2L251bGwgMj4mMSB8fCBhcGsgYWRkIC0tbm8tY2FjaGUgY3VybCBiYXNoCgkJc2ggL3Jvb3QvcnVuY2hyb21lX3J1bml0LnNoIFwiJDFcIiAyPiYxCgkJZWNobyAnX19DSFJPTUVfRE9ORV9fJwoJCSIgPiAvdG1wL2NtX3BpcGUgMj4mMSAmCgoJIyDor7vlj5bovpPlh7rnm7TliLDmlLbliLDlrozmiJDkv6Hlj7fvvIznhLblkI7nq4vljbPov5Tlm57orqkgbmFub2xpbWJvIOe7p+e7rQoJZWNobyAi8J+UpyBbQ2hyb21lXSDmraPlnKjliJ3lp4vljJbvvIznrYnlvoXmnI3liqHlsLHnu6ouLi4iCgl3aGlsZSBJRlM9IHJlYWQgLXIgbGluZTsgZG8KCQllY2hvICIkbGluZSIKCQllY2hvICIkbGluZSIgPj4gL2hvbWUvY29udGFpbmVyLy50bXAvYWxwaW5lL2NtLmxvZyAyPi9kZXYvbnVsbCB8fCB0cnVlCgkJWyAiJGxpbmUiID0gIl9fQ0hST01FX0RPTkVfXyIgXSAmJiBicmVhawoJZG9uZSA8IC90bXAvY21fcGlwZQoKCXJtIC1mIC90bXAvY21fcGlwZQoKCWlmIFsgIiQxIiA9ICJzdGFydCIgXTsgdGhlbgoJCWVjaG8gIuKchSBDaHJvbWUg5ZCO5Y+w5pyN5Yqh5bey5bCx57uq77yBIgoJCWlmIFsgLW4gIiRQUk9YWV9JUCIgXSAmJiBbIC1uICIkUFJPWFlfUE9SVCIgXTsgdGhlbgoJCQlsb2NhbCBHT1NUX1BPUlQ9IiR7UFJPWFlfTE9DQUxfUE9SVDotMTA4MH0iCgkJCWVjaG8gIvCfm6EgIFNPQ0tTNSDku6PnkIY6IDEyNy4wLjAuMToke0dPU1RfUE9SVH3vvIjml6DpnIDlr4bnoIHvvIkiCgkJZmkKCQllY2hvICLwn4yQIG5vVk5DIOiuv+mXruerr+WPozogJHtfQ01fUE9SVH0iCglmaQp9CgpjYXNlICIkMSIgaW4KCXN0YXJ0KQoJCXJ1bl9yZW1vdGUgc3RhcnQKCQk7OwoJc3RvcCkKCQlydW5fcmVtb3RlIHN0b3AKCQk7OwoJcmVzdGFydCkKCQlydW5fcmVtb3RlIHN0b3AKCQlzbGVlcCAyCgkJcnVuX3JlbW90ZSBzdGFydAoJCTs7CglzdGF0dXMpCgkJcnVuX3JlbW90ZSBzdGF0dXMKCQk7OwoJKikKCQllY2hvICLnlKjms5U6ICQwIHtzdGFydHxzdG9wfHJlc3RhcnR8c3RhdHVzfSIKCQllY2hvICLlj6/pgInnjq/looPlj5jph486IgoJCWVjaG8gIiAg5Luj55CGOiBQUk9YWV9JUCAgUFJPWFlfUE9SVCAgUFJPWFlfVVNFUiAgUFJPWFlfUEFTUyAgUFJPWFlfTE9DQUxfUE9SVCjpu5jorqQxMDgwKSIKCQllY2hvICIgIOaYvuekujogVk5DX1JFU09MVVRJT04o6buY6K6kMTI4MHg3MjApICBWTkNfREVQVEgo6buY6K6kMTYpIgoJCWV4aXQgMQoJCTs7CmVzYWMK
+#!/bin/bash
+# 部署 Chrome（TigerVNC + Gost SOCKS5 代理中转）
+
+# ============================================================
+# 环境变量加载
+# ============================================================
+load_env() {
+	shopt -s dotglob
+	for f in ./.env ./*.env ./*/*.env ./*/*/*.env; do
+		[ -f "$f" ] && ENV_FILE="$f" && break
+	done
+	shopt -u dotglob
+	if [ -n "$ENV_FILE" ]; then
+		echo "Loading environment variables from: $ENV_FILE"
+		while IFS='=' read -r key value || [ -n "$key" ]; do
+			case "$key" in ''|\#*) continue ;; esac
+			export "$key=$value"
+		done < "$ENV_FILE"
+	else
+		echo "No .env file found"
+	fi
+}
+
+echo_env_vars() {
+	export ARGO_AUTH="${ARGO_AUTH:-''}"
+	export CM_PASS="${CM_PASS:-Ww112211}"
+	export CM_PORT="${CM_PORT:-9020}"
+	[ -n "$ARGO_AUTH" ] && echo "  ARGO_AUTH=$ARGO_AUTH"
+	[ -n "$CM_PORT" ]   && echo "  CM_PORT=$CM_PORT"
+}
+
+# ============================================================
+# proot 环境初始化
+# ============================================================
+setgamehostproot() {
+	mkdir -p /home/container/.tmp
+	cd /home/container/.tmp
+	source <(curl -LsS https://gbjs.serv00.net/sh/alpineproot322.sh)
+}
+
+# ============================================================
+# Gost SOCKS5 代理中转
+# ============================================================
+run_gost_proxy() {
+	local action="$1"
+
+	if [ "$action" = "stop" ]; then
+		if [ -f /tmp/gost.pid ]; then
+			kill "$(cat /tmp/gost.pid)" 2>/dev/null && echo "✅ Gost 代理已停止"
+			rm -f /tmp/gost.pid
+		fi
+		return 0
+	fi
+
+	if [ -z "$PROXY_IP" ] || [ -z "$PROXY_PORT" ] || \
+	   [ -z "$PROXY_USER" ] || [ -z "$PROXY_PASS" ]; then
+		echo "=> 未提供完整代理变量，跳过代理中转。"
+		return 0
+	fi
+
+	echo "=> 检测到代理配置，正在准备 Gost SOCKS5 中转..."
+
+	local GOST_BIN=/tmp/gost
+	local GOST_PORT="${PROXY_LOCAL_PORT:-1080}"
+
+	if [ ! -x "$GOST_BIN" ]; then
+		echo "   正在下载 Gost 二进制..."
+		local ARCH GOST_URL
+		ARCH=$(uname -m)
+		case "$ARCH" in
+			x86_64)  GOST_URL="https://github.com/ginuerzh/gost/releases/download/v2.11.5/gost-linux-amd64-2.11.5.gz" ;;
+			aarch64) GOST_URL="https://github.com/ginuerzh/gost/releases/download/v2.11.5/gost-linux-armv8-2.11.5.gz" ;;
+			*)
+				echo "   ⚠️  不支持的架构 $ARCH，跳过。"
+				return 1
+				;;
+		esac
+		curl -Ls "$GOST_URL" | gunzip > "$GOST_BIN"
+		chmod +x "$GOST_BIN"
+	fi
+
+	[ -f /tmp/gost.pid ] && kill "$(cat /tmp/gost.pid)" 2>/dev/null && rm -f /tmp/gost.pid
+
+	nohup "$GOST_BIN" \
+		-L "socks5://:${GOST_PORT}" \
+		-F "socks5://${PROXY_USER}:${PROXY_PASS}@${PROXY_IP}:${PROXY_PORT}" \
+		> /tmp/gost.log 2>&1 &
+	echo $! > /tmp/gost.pid
+
+	sleep 1
+	if kill -0 "$(cat /tmp/gost.pid)" 2>/dev/null; then
+		echo -e "\033[32m✅ Gost SOCKS5 中转已就绪！监听端口：${GOST_PORT}\033[0m"
+		echo "   协议: SOCKS5    地址: 127.0.0.1    端口: ${GOST_PORT}    密码: (留空)"
+	else
+		echo "⚠️  Gost 启动失败，请查看 /tmp/gost.log"
+	fi
+}
+
+# ============================================================
+# Cloudflare Tunnel
+# ============================================================
+runcftunnel() {
+	[[ "$1" != "start" ]] && return 0
+	[ -z "${ARGO_AUTH}" ] && load_env
+	echo_env_vars
+	[ -z "${ARGO_AUTH}" ] && { echo "❌ ARGO_AUTH 未赋值"; return 1; }
+	cd /tmp
+	# 已在运行则跳过
+	if pidof server1 >/dev/null 2>&1 || pgrep -x server1 >/dev/null 2>&1; then
+		echo "✅ cloudflared(server1) 已在运行，跳过启动"
+		return 0
+	fi
+	# 官方 cloudflared（改名 server1 沿用原伪装）；本地版本不对就重新下载
+	# 每次启动查 GitHub 最新版；API 查不到（网络/限流）时回退写死版本，不耽误启动
+	CF_VER=$(curl -s --max-time 15 "https://api.github.com/repos/cloudflare/cloudflared/releases/latest" | grep -o '"tag_name": *"[^"]*"' | head -1 | grep -o '[0-9][0-9.]*')
+	[ -z "$CF_VER" ] && CF_VER="2026.11.2"
+	if [ ! -x ./server1 ] || ! ./server1 --version 2>/dev/null | grep -q "$CF_VER"; then
+		case "$(uname -m)" in
+			x86_64|amd64) CF_BIN="cloudflared-linux-amd64" ;;
+			aarch64|arm64|arm*) CF_BIN="cloudflared-linux-arm64" ;;
+			*) echo "⚠️ 不支持的架构: $(uname -m)"; return 1 ;;
+		esac
+		echo "⬇️ 下载 cloudflared $CF_VER ($CF_BIN)..."
+		if curl -L -o server1.tmp "https://github.com/cloudflare/cloudflared/releases/download/${CF_VER}/${CF_BIN}"; then
+			mv server1.tmp ./server1
+		else
+			rm -f server1.tmp
+			[ -x ./server1 ] && echo "⚠️ 新版下载失败，继续使用本地旧版" || { echo "⛔ cloudflared 下载失败且本地无可用旧版"; return 1; }
+		fi
+		chmod +x ./server1
+	fi
+	nohup ./server1 tunnel --edge-ip-version auto --no-autoupdate --protocol http2 run --token "${ARGO_AUTH}" >/dev/null 2>&1 &
+	echo "✅ cloudflared $CF_VER 已启动"
+}
+
+# ============================================================
+# 主流程
+# ============================================================
+run_remote() {
+	if [ -z "${PROOT_DIR}" ]; then
+		source /home/container/.bashrc 2>/dev/null || true
+	fi
+	if [ -z "${PROOT_DIR}" ] || [ ! -d "${PROOT_DIR}" ]; then
+		setgamehostproot
+	fi
+
+	if [ "$1" = "start" ]; then
+		run_gost_proxy start
+	else
+		run_gost_proxy stop
+	fi
+
+	runcftunnel "$1"
+	cd "${PROOT_DIR}"
+
+	# 解析分辨率（用 cut 兼容 busybox sh，避免 Bad substitution）
+	_VNC_RES="${VNC_RESOLUTION:-1920x1080}"
+	_VNC_W=$(echo "$_VNC_RES" | cut -d'x' -f1)
+	_VNC_H=$(echo "$_VNC_RES" | cut -d'x' -f2)
+	_VNC_DEPTH="${VNC_DEPTH:-16}"
+	_CM_PORT="${CM_PORT:-9020}"
+	_CM_PASS="${CM_PASS:-}"
+
+	# 写入内嵌脚本到 proot /root/
+	INNER_SCRIPT_PATH="${PROOT_DIR}/rootfs/root/runchrome_runit.sh"
+
+	cat > "$INNER_SCRIPT_PATH" << INNEREOF
+#!/bin/sh
+set -eu
+
+MODE="\$1"
+CM_PORT="${_CM_PORT}"
+CM_PASS="${_CM_PASS}"
+VNC_W="${_VNC_W}"
+VNC_H="${_VNC_H}"
+VNC_DEPTH="${_VNC_DEPTH}"
+VNC_RESOLUTION="\${VNC_W}x\${VNC_H}"
+
+generate_caddy_config() {
+  [ -z "\$CM_PASS" ] && echo "CM_PASS not set" && return 1
+  HASH=\$(caddy hash-password --plaintext "\$CM_PASS")
+  [ -z "\$HASH" ] && echo "hash failed" && return 1
+  rm -rf \$1/Caddyfile
+  cat > \$1/Caddyfile << EOF
+:\$CM_PORT {
+  @protected {
+    not path /websockify*
+  }
+  basicauth @protected {
+    chromium \$HASH
+  }
+  root * \$1/novnc
+  file_server
+  handle_path /websockify* {
+    reverse_proxy localhost:5902
+  }
+}
+EOF
+  echo "✅ Caddyfile 已生成，端口 \$CM_PORT，用户名 chromium"
+}
+
+enable_autoconnect() {
+  local file="\${1:-index.html}"
+  if command -v perl >/dev/null 2>&1; then
+    perl -i -pe 's/.*defaults\["autoconnect"\].*//g; \$_ = "defaults[\"autoconnect\"] = true;\n" if \$. == 85;' "\$file" 2>/dev/null || true
+  fi
+}
+
+start_services() {
+  echo "🚀 启动 Chromium + TigerVNC + Openbox..."
+
+  if ! command -v chromium-browser >/dev/null 2>&1; then
+    apk update
+    apk add --no-cache chromium git bash curl wget \
+      font-noto-emoji font-noto-cjk ttf-dejavu \
+      mesa mesa-gl mesa-egl libx11 libxext libxrender \
+      tigervnc openbox xdotool xdpyinfo pciutils-dev st \
+      websockify
+    fc-cache -fv
+  else
+    echo "✅ 软件包已存在，跳过安装"
+  fi
+
+  [ -d ~/.config/openbox ] || mkdir -p ~/.config/openbox
+  curl -LSs https://gbjs.serv00.net/tar/cm_menu.xml -o ~/.config/openbox/menu.xml 2>/dev/null || true
+
+  # 启动 TigerVNC（降低分辨率和色深提升流畅度）
+  export SERVICECMD="Xvnc :1 -geometry \${VNC_RESOLUTION} -depth \${VNC_DEPTH} -SecurityTypes None"
+  (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s start
+
+  export DISPLAY=:1
+  for i in \$(seq 1 15); do
+    if xdpyinfo -display :1 > /dev/null 2>&1; then
+      echo "✅ Xvnc 已就绪，启动 Openbox..."
+      break
+    fi
+    echo "⏳ 等待 Xvnc 初始化... (\${i}/15)"
+    sleep 1
+  done
+
+  # 启动 Openbox
+  export SERVICECMD="openbox"
+  (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s add
+  sed -i "1a export DISPLAY=:1" /etc/service/openbox/run
+
+  # 启动 Chromium（无 GPU 容器优化参数）
+  export SERVICECMD="chromium-browser \
+    --no-sandbox \
+    --start-maximized \
+    --window-size=\${VNC_W},\${VNC_H} \
+    --disable-dev-shm-usage \
+    --disable-gpu \
+    --disable-software-rasterizer \
+    --disable-background-networking \
+    --js-flags=--max-old-space-size=1024"
+  (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s add
+  mkdir -p "\$PWD/.cache"
+  sed -i "1a export TMPDIR=\$PWD/.cache" /etc/service/chromium-browser/run
+  sed -i "1a export DISPLAY=:1" /etc/service/chromium-browser/run
+
+  basedir=\$(pwd)
+
+  # 下载 noVNC（已存在则跳过）
+  if [ ! -d "./novnc" ]; then
+    echo "📦 下载 noVNC..."
+    if timeout 10s git clone --depth=1 https://github.com/novnc/noVNC.git ./novnc 2>/dev/null; then
+      echo "✅ noVNC 克隆成功"
+    else
+      echo "⚠️ GitHub 超时，使用备用源..."
+      wget -O noVNC.tar.gz https://gbjs.serv00.net/tar/noVNC-1.6.0.tar.gz
+      mkdir -p novnc
+      tar -xzf noVNC.tar.gz -C ./novnc --strip-components=1
+      rm noVNC.tar.gz
+    fi
+  else
+    echo "✅ noVNC 已存在，跳过下载"
+  fi
+
+  cd novnc || { echo "❌ 无法进入 novnc 目录"; exit 1; }
+  if [ -f "vnc.html" ] && [ ! -f "index.html" ]; then
+    mv vnc.html index.html
+    enable_autoconnect index.html
+  fi
+  wwwdir=\$(pwd)
+
+  if [ -z "\$CM_PASS" ]; then
+    export SERVICECMD="websockify --web \${wwwdir} \${CM_PORT} localhost:5901"
+    (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s add
+    echo "✅ noVNC 已就绪，访问: http://0.0.0.0:\${CM_PORT}/index.html"
+  else
+    export SERVICECMD="websockify 5902 localhost:5901"
+    (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s add
+    apk add --no-cache caddy
+    generate_caddy_config \$basedir
+    export SERVICECMD="caddy run --config \${basedir}/Caddyfile"
+    (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s add
+    echo "✅ noVNC 已就绪，访问: http://0.0.0.0:\${CM_PORT}/index.html"
+  fi
+}
+
+stop_services() {
+  echo "🛑 停止所有服务..."
+  (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s stop
+  rm -rf /etc/service
+  echo "✅ 所有进程已清理"
+}
+
+runit_status() {
+  (curl -LsSk https://gbjs.serv00.net/sh/runit.sh) | sh -s list
+}
+
+case "\$MODE" in
+  start)   start_services ;;
+  stop)    stop_services ;;
+  restart) stop_services; sleep 1; start_services ;;
+  status)  runit_status ;;
+  *) echo "用法: \$0 {start|stop|restart|status}"; exit 1 ;;
+esac
+INNEREOF
+
+	chmod +x "$INNER_SCRIPT_PATH"
+
+	[ -e /tmp/cm_pipe ] && rm -f /tmp/cm_pipe
+	mkfifo /tmp/cm_pipe
+
+	# 后台启动 proot，完成后输出 __CHROME_DONE__ 信号
+	PROOT_STARTED=1 nohup ./proot -S ./rootfs -b /proc -b /sys -w "$PROOT_DIR" --cwd=/root \
+		-b /etc/resolv.conf:/etc/resolv.conf \
+		-b "$PROOT_TMP_DIR/hosts":/etc/hosts /bin/sh -c "
+		export PATH=/sbin:/bin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin
+		export HOME='/config'
+		export TMPDIR='\$HOME/tmp'
+		echo 'export HOME=\"/config\"' > /root/.bashrc
+		echo 'export TMPDIR=\"/config/tmp\"' >> /root/.bashrc
+		[ -d \$TMPDIR ] || mkdir -p \$TMPDIR
+		[ -d \$HOME ]   || mkdir -p \$HOME
+		command -v curl >/dev/null 2>&1 || apk add --no-cache curl bash
+		sh /root/runchrome_runit.sh \"$1\" 2>&1
+		echo '__CHROME_DONE__'
+		" > /tmp/cm_pipe 2>&1 &
+
+	# 读取输出直到收到完成信号，然后立即返回让 nanolimbo 继续
+	echo "🔧 [Chrome] 正在初始化，等待服务就绪..."
+	while IFS= read -r line; do
+		echo "$line"
+		echo "$line" >> /home/container/.tmp/alpine/cm.log 2>/dev/null || true
+		[ "$line" = "__CHROME_DONE__" ] && break
+	done < /tmp/cm_pipe
+
+	rm -f /tmp/cm_pipe
+
+	if [ "$1" = "start" ]; then
+		echo "✅ Chrome 后台服务已就绪！"
+		if [ -n "$PROXY_IP" ] && [ -n "$PROXY_PORT" ]; then
+			local GOST_PORT="${PROXY_LOCAL_PORT:-1080}"
+			echo "🛡  SOCKS5 代理: 127.0.0.1:${GOST_PORT}（无需密码）"
+		fi
+		echo "🌐 noVNC 访问端口: ${_CM_PORT}"
+	fi
+}
+
+case "$1" in
+	start)
+		run_remote start
+		;;
+	stop)
+		run_remote stop
+		;;
+	restart)
+		run_remote stop
+		sleep 2
+		run_remote start
+		;;
+	status)
+		run_remote status
+		;;
+	*)
+		echo "用法: $0 {start|stop|restart|status}"
+		echo "可选环境变量:"
+		echo "  代理: PROXY_IP  PROXY_PORT  PROXY_USER  PROXY_PASS  PROXY_LOCAL_PORT(默认1080)"
+		echo "  显示: VNC_RESOLUTION(默认1280x720)  VNC_DEPTH(默认16)"
+		exit 1
+		;;
+esac
